@@ -12,16 +12,20 @@ export const formatSeasonDate = (dateString) => {
 
 export const parseEventDate = (dateString) => {
   if (!dateString) return null
-  const dateValue = new Date(String(dateString).trim())
-  if (!Number.isNaN(dateValue.getTime())) return dateValue
+  const trimmed = String(dateString).trim()
 
-  const match = seasonDateRegex.exec(String(dateString).trim())
-  if (!match) return null
+  // Check season strings first: some JS engines (e.g. V8) leniently parse
+  // "autumn-2027" as January 1, 2027 instead of rejecting it.
+  const match = seasonDateRegex.exec(trimmed)
+  if (match) {
+    const season = match[1].toLowerCase()
+    const year = Number(match[2])
+    const month = season === 'spring' ? 3 : 9 // 0-based: April / October
+    return new Date(year, month, 1)
+  }
 
-  const season = match[1].toLowerCase()
-  const year = Number(match[2])
-  const month = season === 'spring' ? 3 : 9
-  return new Date(year, month, 1)
+  const dateValue = new Date(trimmed)
+  return Number.isNaN(dateValue.getTime()) ? null : dateValue
 }
 
 export const getEventId = (event) => {

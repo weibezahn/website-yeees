@@ -21,9 +21,9 @@
         <p class="event-summary">{event.summary}</p>
         {#if event.registrationUrl}
           {#if registrationOpen}
-            <a class="button primary event-register-button" href={event.registrationUrl} target="_blank" rel="noreferrer">Register</a>
+            <a class="button primary event-register-button" href={event.registrationUrl} target="_blank" rel="noreferrer">Submit abstract</a>
           {:else}
-            <button class="button primary event-register-button disabled" disabled>Registration closed</button>
+            <button class="button primary event-register-button disabled" disabled>Abstract submission closed</button>
           {/if}
         {/if}
       </div>
@@ -96,7 +96,7 @@
           </div>
           {#if event.registrationDeadline}
             <div class="info-item">
-              <span class="info-label">Registration deadline</span>
+              <span class="info-label">Abstract submission deadline</span>
               <p>{formatDate(event.registrationDeadline)}</p>
             </div>
           {/if}
